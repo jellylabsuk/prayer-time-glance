@@ -2,41 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Masjid Times Design System - Islamic Modern Aesthetic */
 
 @layer base {
   :root {
+    /* Masjid Times Color Palette */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
+    --foreground: 215 25% 15%;
+    
+    /* Emerald Green Theme */
+    --primary: 160 84% 36%; /* #10B981 emerald */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 160 100% 85%;
+    
+    /* Warm Gold Accent */
+    --accent: 36 91% 67%; /* #F4B860 warm gold */
+    --accent-foreground: 36 50% 15%;
+    --accent-glow: 36 100% 90%;
+    
+    /* Slate Neutrals */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
+    --card-foreground: 215 25% 15%;
+    --card-border: 215 15% 92%;
+    
+    --secondary: 215 15% 96%;
+    --secondary-foreground: 215 25% 25%;
+    
+    --muted: 215 15% 96%;
+    --muted-foreground: 215 12% 45%;
+    
+    /* Functional Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 215 15% 90%;
+    --input: 215 15% 94%;
+    --ring: 160 84% 36%;
+    
+    /* Design Tokens */
+    --radius: 1rem; /* rounded-2xl default */
+    
+    /* Islamic Pattern Variables */
+    --pattern-opacity: 0.05;
+    --pattern-size: 120px;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(160 84% 36% / 0.1), hsl(36 91% 67% / 0.05));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(215 15% 98%));
+    --gradient-primary: linear-gradient(135deg, hsl(160 84% 36%), hsl(160 84% 42%));
+    --gradient-accent: linear-gradient(135deg, hsl(36 91% 67%), hsl(36 91% 72%));
+    
+    /* Shadows */
+    --shadow-card: 0 4px 20px hsl(215 25% 15% / 0.08);
+    --shadow-hero: 0 8px 32px hsl(160 84% 36% / 0.15);
+    --shadow-focus: 0 0 0 3px hsl(160 84% 36% / 0.3);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     --sidebar-background: 0 0% 98%;
 
@@ -56,33 +79,49 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    /* Dark Mode - Deep Slate with Emerald Accents */
+    --background: 215 25% 8%;
+    --foreground: 215 15% 90%;
+    
+    /* Primary remains emerald but adjusted */
+    --primary: 160 84% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 160 100% 80%;
+    
+    /* Warm gold remains but adjusted */
+    --accent: 36 91% 72%;
+    --accent-foreground: 36 50% 10%;
+    --accent-glow: 36 100% 85%;
+    
+    /* Dark slate cards */
+    --card: 215 25% 12%;
+    --card-foreground: 215 15% 90%;
+    --card-border: 215 15% 20%;
+    
+    --secondary: 215 15% 15%;
+    --secondary-foreground: 215 15% 85%;
+    
+    --muted: 215 15% 15%;
+    --muted-foreground: 215 12% 60%;
+    
+    /* Functional colors for dark mode */
+    --destructive: 0 84% 65%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 215 15% 20%;
+    --input: 215 15% 18%;
+    --ring: 160 84% 42%;
+    
+    /* Dark mode gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(160 84% 42% / 0.15), hsl(36 91% 72% / 0.08));
+    --gradient-card: linear-gradient(145deg, hsl(215 25% 12%), hsl(215 25% 15%));
+    --gradient-primary: linear-gradient(135deg, hsl(160 84% 42%), hsl(160 84% 48%));
+    --gradient-accent: linear-gradient(135deg, hsl(36 91% 72%), hsl(36 91% 77%));
+    
+    /* Dark mode shadows */
+    --shadow-card: 0 4px 20px hsl(215 25% 4% / 0.3);
+    --shadow-hero: 0 8px 32px hsl(160 84% 42% / 0.2);
+    --shadow-focus: 0 0 0 3px hsl(160 84% 42% / 0.4);
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -101,5 +140,126 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Masjid Times Utility Classes */
+@layer components {
+  /* Hero Card with Islamic Pattern */
+  .hero-card {
+    @apply relative overflow-hidden;
+    background: var(--gradient-hero);
+    box-shadow: var(--shadow-hero);
+  }
+  
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: var(--pattern-opacity);
+    background-image: 
+      radial-gradient(circle at 25% 25%, currentColor 2px, transparent 2px),
+      radial-gradient(circle at 75% 75%, currentColor 2px, transparent 2px),
+      linear-gradient(45deg, transparent 40%, currentColor 40%, currentColor 60%, transparent 60%);
+    background-size: var(--pattern-size) var(--pattern-size);
+    pointer-events: none;
+  }
+  
+  /* Masjid Card Styling */
+  .masjid-card {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid hsl(var(--card-border));
+    transition: var(--transition-smooth);
+  }
+  
+  .masjid-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hero);
+  }
+  
+  /* Prayer Time Row */
+  .prayer-row {
+    @apply border-b border-border/50 last:border-b-0;
+    transition: var(--transition-smooth);
+  }
+  
+  .prayer-row:hover {
+    @apply bg-muted/30;
+  }
+  
+  /* Circular Progress */
+  .circular-progress {
+    transition: var(--transition-smooth);
+    filter: drop-shadow(0 4px 12px hsl(var(--primary) / 0.3));
+  }
+  
+  /* Focus Styles */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    box-shadow: var(--shadow-focus);
+  }
+  
+  /* Donate Button */
+  .donate-btn {
+    background: var(--gradient-accent);
+    box-shadow: 0 4px 14px hsl(var(--accent) / 0.3);
+    transition: var(--transition-bounce);
+  }
+  
+  .donate-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px hsl(var(--accent) / 0.4);
+  }
+}
+
+/* Animation Keyframes */
+@layer utilities {
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+  
+  .animate-pulse-gentle {
+    animation: pulse-gentle 2s ease-in-out infinite;
+  }
+  
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+}
+
+@keyframes pulse-gentle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

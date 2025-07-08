@@ -26,7 +26,8 @@ export default {
 				foreground: 'hsl(var(--foreground))',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
-					foreground: 'hsl(var(--primary-foreground))'
+					foreground: 'hsl(var(--primary-foreground))',
+					glow: 'hsl(var(--primary-glow))'
 				},
 				secondary: {
 					DEFAULT: 'hsl(var(--secondary))',
@@ -42,7 +43,8 @@ export default {
 				},
 				accent: {
 					DEFAULT: 'hsl(var(--accent))',
-					foreground: 'hsl(var(--accent-foreground))'
+					foreground: 'hsl(var(--accent-foreground))',
+					glow: 'hsl(var(--accent-glow))'
 				},
 				popover: {
 					DEFAULT: 'hsl(var(--popover))',
@@ -50,7 +52,19 @@ export default {
 				},
 				card: {
 					DEFAULT: 'hsl(var(--card))',
-					foreground: 'hsl(var(--card-foreground))'
+					foreground: 'hsl(var(--card-foreground))',
+					border: 'hsl(var(--card-border))'
+				},
+				/* Masjid Times Brand Colors */
+				emerald: {
+					DEFAULT: 'hsl(160 84% 36%)',
+					light: 'hsl(160 84% 42%)',
+					glow: 'hsl(160 100% 85%)'
+				},
+				gold: {
+					DEFAULT: 'hsl(36 91% 67%)',
+					light: 'hsl(36 91% 72%)',
+					glow: 'hsl(36 100% 90%)'
 				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
