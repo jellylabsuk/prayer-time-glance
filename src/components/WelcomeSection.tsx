@@ -1,30 +1,27 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Phone, MapPin, Mail } from "lucide-react";
+import duaPrayer from "@/assets/dua-prayer.png";
+import sujudPrayer from "@/assets/sujud-prayer.png";
 
 export const WelcomeSection = () => {
   return (
     <section className="py-16">
       <div className="grid md:grid-cols-2 gap-12 items-center">
-        {/* Mosque Illustration */}
+        {/* Prayer Illustrations */}
         <div className="relative">
-          <div className="bg-gradient-to-br from-primary/20 to-accent/20 rounded-2xl p-8 h-80 flex items-center justify-center">
-            {/* Simple Mosque SVG */}
-            <svg viewBox="0 0 200 150" className="w-full h-full max-w-sm text-primary/60">
-              {/* Main Dome */}
-              <circle cx="100" cy="60" r="35" fill="currentColor" opacity="0.8"/>
-              {/* Crescent */}
-              <path d="M 100 25 Q 105 20 110 25 Q 105 30 100 25" fill="currentColor"/>
-              {/* Main Building */}
-              <rect x="70" y="60" width="60" height="60" fill="currentColor" opacity="0.6"/>
-              {/* Minarets */}
-              <rect x="50" y="40" width="8" height="80" fill="currentColor" opacity="0.7"/>
-              <rect x="142" y="40" width="8" height="80" fill="currentColor" opacity="0.7"/>
-              {/* Minaret Domes */}
-              <circle cx="54" cy="40" r="6" fill="currentColor" opacity="0.8"/>
-              <circle cx="146" cy="40" r="6" fill="currentColor" opacity="0.8"/>
-              {/* Door */}
-              <rect x="90" y="90" width="20" height="30" fill="hsl(var(--background))" rx="10"/>
-            </svg>
+          <div className="bg-gradient-to-br from-primary/5 to-accent/10 rounded-2xl p-8 h-80 flex items-center justify-center gap-8">
+            <div className="flex flex-col items-center space-y-6">
+              <img 
+                src={duaPrayer} 
+                alt="Muslim in prayer with hands raised in dua" 
+                className="w-32 h-32 object-contain opacity-90 hover:opacity-100 transition-opacity duration-300"
+              />
+              <img 
+                src={sujudPrayer} 
+                alt="Muslim performing sujud prayer" 
+                className="w-32 h-32 object-contain opacity-90 hover:opacity-100 transition-opacity duration-300"
+              />
+            </div>
           </div>
         </div>
 
