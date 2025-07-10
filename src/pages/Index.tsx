@@ -3,6 +3,9 @@ import { HeroCard } from "@/components/HeroCard";
 import { PrayerTimes } from "@/components/PrayerTimes";
 import { MonthlyCalendar } from "@/components/MonthlyCalendar";
 import { DonateBanner } from "@/components/DonateBanner";
+import { ServicesSection } from "@/components/ServicesSection";
+import { WelcomeSection } from "@/components/WelcomeSection";
+import { EventsSection } from "@/components/EventsSection";
 
 const Index = () => {
   // In a real app, these would come from an API or location-based calculation
@@ -13,10 +16,13 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      <main className="container mx-auto px-4 py-8 max-w-4xl">
+      <main className="container mx-auto px-4 py-8 max-w-6xl">
         <HeroCard nextPrayer={nextPrayer} nextPrayerTime={nextPrayerTime} />
         <PrayerTimes />
+        <ServicesSection />
+        <WelcomeSection />
         <MonthlyCalendar />
+        <EventsSection />
         <DonateBanner />
       </main>
       
