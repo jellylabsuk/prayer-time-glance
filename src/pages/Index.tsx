@@ -67,7 +67,7 @@ const Index = () => {
   const isLg = useIsLgScreen();
   useEffect(() => {
     axios
-      .get<any>("http://localhost:3000/data")
+      .get<any>("https://prayer-time-backend.onrender.com/data")
       .then(({ data: raw }) => { 
         const base: any[] = [
           { name: "Fajr", adhan: formatAdhan(raw.fajr), iqamah: formatAdhan(raw.fajr_Iqamah) },
