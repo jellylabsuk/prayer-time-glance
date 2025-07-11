@@ -13,13 +13,13 @@ interface PrayerTime {
   isNext?: boolean;
 }
 
-const prayerTimes: PrayerTime[] = [
-  { name: "Fajr", arabicName: "الفجر", adhan: "5:30", iqamah: "5:45", isNext: true },
-  { name: "Dhuhr", arabicName: "الظهر", adhan: "12:45", iqamah: "1:00" },
-  { name: "Asr", arabicName: "العصر", adhan: "3:20", iqamah: "3:30" },
-  { name: "Maghrib", arabicName: "المغرب", adhan: "6:15", iqamah: "6:20" },
-  { name: "Isha", arabicName: "العشاء", adhan: "7:45", iqamah: "8:00" },
-];
+// const prayerTimes: PrayerTime[] = [
+//   { name: "Fajr", arabicName: "الفجر", adhan: "5:30", iqamah: "5:45", isNext: true },
+//   { name: "Dhuhr", arabicName: "الظهر", adhan: "12:45", iqamah: "1:00" },
+//   { name: "Asr", arabicName: "العصر", adhan: "3:20", iqamah: "3:30" },
+//   { name: "Maghrib", arabicName: "المغرب", adhan: "6:15", iqamah: "6:20" },
+//   { name: "Isha", arabicName: "العشاء", adhan: "7:45", iqamah: "8:00" },
+// ];
 
 const prayerBg: { [key: string]: string } = {
   Fajr: bgFajr,
@@ -30,7 +30,7 @@ const prayerBg: { [key: string]: string } = {
 };
 
 
-export function PrayerTimes() {
+export function PrayerTimes({data}: {data: any}) {
   return (
     <div className="bg-white shadow-lg rounded-2xl p-6 mb-8 animate-slide-up relative" >
       {/* header */}
@@ -40,7 +40,7 @@ export function PrayerTimes() {
 
       {/* list */}
       <div className="space-y-5">
-        {prayerTimes.map((prayer) => (
+        {data.map((prayer) => (
           <div
             key={prayer.name}
             className={`

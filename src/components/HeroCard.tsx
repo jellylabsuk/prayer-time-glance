@@ -48,12 +48,20 @@ export function HeroCard({ nextPrayer, nextPrayerTime }: HeroCardProps) {
     return () => clearInterval(interval);
   }, [nextPrayerTime]);
 
+  const bgImage = {
+    Fajr: bgFajr,
+    Dhuhr: bgDhuhr,
+    Asr: bgAsr,
+    Maghrib: bgMaghrib,
+    Isha: bgIsha,
+  };
+
 
   return (
     <div
       className="hero-card masjid-card rounded-2xl p-8 md:p-12 mb-8 animate-fade-in relative overflow-hidden border-none"
       style={{
-        backgroundImage: `url(${bgMaghrib})`,
+        backgroundImage: `url(${bgImage[nextPrayer]})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
