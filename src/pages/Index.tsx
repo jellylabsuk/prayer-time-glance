@@ -62,7 +62,7 @@ const Index = () => {
     return `${hh} : ${mm}`;
   }
 
-
+    const [prayerTimes, setPrayerTimes] = useState<any>([])
 
   const isLg = useIsLgScreen();
   useEffect(() => {
