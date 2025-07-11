@@ -1,79 +1,91 @@
 import { Clock, Volume2 } from "lucide-react";
+import bgFajr from "@/assets/fajr.jpeg";
+import bgDhuhr from "@/assets/dhuhr.jpeg";
+import bgAsr from "@/assets/asar.jpeg";
+import bgMaghrib from "@/assets/maghrid.jpeg";
+import bgIsha from "@/assets/isha.jpeg";
 
 interface PrayerTime {
   name: string;
+  arabicName: string;
   adhan: string;
   iqamah?: string;
   isNext?: boolean;
 }
 
 const prayerTimes: PrayerTime[] = [
-  { name: "Fajr", adhan: "5:30", iqamah: "5:45", isNext: true },
-  { name: "Dhuhr", adhan: "12:45", iqamah: "1:00" },
-  { name: "Asr", adhan: "3:20", iqamah: "3:30" },
-  { name: "Maghrib", adhan: "6:15", iqamah: "6:20" },
-  { name: "Isha", adhan: "7:45", iqamah: "8:00" },
+  { name: "Fajr", arabicName: "الفجر", adhan: "5:30", iqamah: "5:45", isNext: true },
+  { name: "Dhuhr", arabicName: "الظهر", adhan: "12:45", iqamah: "1:00" },
+  { name: "Asr", arabicName: "العصر", adhan: "3:20", iqamah: "3:30" },
+  { name: "Maghrib", arabicName: "المغرب", adhan: "6:15", iqamah: "6:20" },
+  { name: "Isha", arabicName: "العشاء", adhan: "7:45", iqamah: "8:00" },
 ];
+
+const prayerBg: { [key: string]: string } = {
+  Fajr: bgFajr,
+  Dhuhr: bgDhuhr,
+  Asr: bgAsr,
+  Maghrib: bgMaghrib,
+  Isha: bgIsha,
+};
+
 
 export function PrayerTimes() {
   return (
-    <div className="masjid-card rounded-2xl p-6 mb-8 animate-slide-up">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-          <Clock className="h-5 w-5 text-primary" />
-        </div>
-        <h2 className="text-2xl font-bold text-foreground">Today's Prayers</h2>
+    <div className="bg-white shadow-lg rounded-2xl p-6 mb-8 animate-slide-up relative" >
+      {/* header */}
+      <div className="flex items-center justify-center gap-3 mb-6 z-10 relative">
+        <h2 className="text-2xl font-bold text-gray-800">Today's Prayers Times</h2>
       </div>
-      
-      <div className="space-y-0">
-        {prayerTimes.map((prayer, index) => (
+
+      {/* list */}
+      <div className="space-y-5">
+        {prayerTimes.map((prayer) => (
           <div
             key={prayer.name}
-            className={`prayer-row flex items-center justify-between py-4 px-2 rounded-lg transition-all duration-200 ${
-              prayer.isNext ? 'bg-primary/5 border-l-4 border-primary' : ''
-            }`}
+            className={`
+              relative prayer-row flex items-center justify-between py-4 px-2 rounded-lg transition-all duration-200 border-none
+              overflow-hidden
+              ${prayer.isNext
+                ? 'shadow-lg scale-[1.02] bg-blue-50'
+                : 'hover:bg-gray-50 bg-white'
+              }
+            `}
+            style={{
+              backgroundImage: `url(${prayerBg[prayer.name]})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              zIndex: 2,
+            }}
           >
-            <div className="flex items-center gap-4">
-              <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                prayer.isNext 
-                  ? 'bg-primary text-primary-foreground' 
-                  : 'bg-muted text-muted-foreground'
-              }`}>
-                <Volume2 className="h-5 w-5" />
-              </div>
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'rgba(0, 0, 0, 0.3)', // Black with 50% opacity
+                zIndex: 1,
+                pointerEvents: 'none',
+              }}
+            />
+            {/* Row content */}
+            <div className="relative z-10 flex items-center gap-4">
               <div>
-                <h3 className={`font-semibold ${
-                  prayer.isNext ? 'text-primary' : 'text-foreground'
-                }`}>
+                <h3 className={`font-semibold text-white drop-shadow`}>
                   {prayer.name}
                 </h3>
-                {prayer.isNext && (
-                  <span className="text-xs text-accent font-medium">Next Prayer</span>
-                )}
+                <h3 className={`font-semibold text-white drop-shadow`}>
+                  {prayer.arabicName}
+                </h3>
               </div>
             </div>
-            
-            <div className="text-right">
-              <div className={`font-bold text-lg ${
-                prayer.isNext ? 'text-primary' : 'text-foreground'
-              }`}>
-                {prayer.adhan}
-              </div>
+            <div className="relative z-10 text-right">
+              <div className="font-bold text-lg text-white drop-shadow">{prayer.adhan}</div>
               {prayer.iqamah && (
-                <div className="text-sm text-muted-foreground">
-                  Iqamah: {prayer.iqamah}
-                </div>
+                <div className="text-sm text-white/80">Iqamah: {prayer.iqamah}</div>
               )}
             </div>
           </div>
         ))}
-      </div>
-      
-      <div className="mt-6 p-4 bg-muted/30 rounded-xl border border-border/50">
-        <p className="text-sm text-muted-foreground text-center">
-          Prayer times are calculated for your location. 
-          <span className="text-accent font-medium ml-1">Enable location services for accuracy.</span>
-        </p>
       </div>
     </div>
   );

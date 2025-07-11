@@ -146,13 +146,13 @@
 /* Masjid Times Utility Classes */
 @layer components {
   /* Hero Card with Islamic Pattern */
-  .hero-card {
-    @apply relative overflow-hidden;
-    background: var(--gradient-hero);
-    box-shadow: var(--shadow-hero);
-  }
+    /* .hero-card {
+      @apply relative overflow-hidden;
+      background: var(--gradient-hero);
+      box-shadow: var(--shadow-hero);
+    } */
   
-  .hero-card::before {
+  /* .hero-card::before {
     content: '';
     position: absolute;
     top: 0;
@@ -166,7 +166,7 @@
       linear-gradient(45deg, transparent 40%, currentColor 40%, currentColor 60%, transparent 60%);
     background-size: var(--pattern-size) var(--pattern-size);
     pointer-events: none;
-  }
+  } */
   
   /* Masjid Card Styling */
   .masjid-card {

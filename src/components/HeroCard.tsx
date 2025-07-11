@@ -1,6 +1,12 @@
 import { Clock } from "lucide-react";
 import { useState, useEffect } from "react";
 import islamicPattern from "@/assets/islamic-pattern.jpg";
+import bgFajr from "@/assets/fajr.jpeg";
+import bgDhuhr from "@/assets/dhuhr.jpeg";
+import bgAsr from "@/assets/asar.jpeg";
+import bgMaghrib from "@/assets/maghrid.jpeg";
+import bgIsha from "@/assets/isha.jpeg";
+// import bgImage2 from "@/assets/asar.jpeg";
 
 interface HeroCardProps {
   nextPrayer: string;
@@ -17,18 +23,18 @@ export function HeroCard({ nextPrayer, nextPrayerTime }: HeroCardProps) {
       const [hours, minutes] = nextPrayerTime.split(':').map(Number);
       const nextPrayerDate = new Date();
       nextPrayerDate.setHours(hours, minutes, 0, 0);
-      
+
       // If prayer time has passed today, set it for tomorrow
       if (nextPrayerDate <= now) {
         nextPrayerDate.setDate(nextPrayerDate.getDate() + 1);
       }
-      
+
       const diff = nextPrayerDate.getTime() - now.getTime();
       const hoursLeft = Math.floor(diff / (1000 * 60 * 60));
       const minutesLeft = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      
+
       setTimeRemaining(`${hoursLeft}h ${minutesLeft}m`);
-      
+
       // Calculate progress (assuming 24-hour cycle)
       const totalMinutesInDay = 24 * 60;
       const elapsedMinutes = now.getHours() * 60 + now.getMinutes();
@@ -42,41 +48,57 @@ export function HeroCard({ nextPrayer, nextPrayerTime }: HeroCardProps) {
     return () => clearInterval(interval);
   }, [nextPrayerTime]);
 
+
   return (
-    <div className="hero-card masjid-card rounded-2xl p-8 md:p-12 mb-8 animate-fade-in relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/5">
-      {/* Floating decorative elements */}
-      <div className="absolute top-8 right-8 w-16 h-16 bg-primary/10 rounded-full animate-pulse-gentle"></div>
-      <div className="absolute bottom-12 left-12 w-8 h-8 bg-accent/20 rounded-full animate-pulse-gentle" style={{ animationDelay: '1s' }}></div>
-      <div className="absolute top-1/2 right-16 w-4 h-4 bg-primary/20 rounded-full animate-pulse-gentle" style={{ animationDelay: '2s' }}></div>
-      
-      <div className="relative z-10">
+    <div
+      className="hero-card masjid-card rounded-2xl p-8 md:p-12 mb-8 animate-fade-in relative overflow-hidden border-none"
+      style={{
+        backgroundImage: `url(${bgMaghrib})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
+    >
+      {/* Overlay for background opacity */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'rgba(0, 0, 0, 0.3)', // Black with 50% opacity
+          zIndex: 1,
+          pointerEvents: 'none',
+          backdropFilter: 'blur(1px)', // optional blur for more “softness”
+          // WebkitBackdropFilter: 'blur(2px)',
+        }}
+      />
+
+      <div className="relative z-10 flex flex-col-reverse md:flex-row items-center justify-center gap-8">
         {/* Islamic Quote */}
-        <div className="text-center mb-8">
-          <p className="text-lg md:text-xl font-medium text-primary/80 mb-2 italic">
+        {/* <div className="text-center ">
+          <p className="text-lg md:text-xl font-medium text-black mb-2 italic">
             "Indeed We Belong to Allah, and"
           </p>
-          <p className="text-lg md:text-xl font-medium text-primary/80 italic">
+          <p className="text-lg md:text-xl font-medium text-black italic">
             "Indeed to Him We Will Return"
           </p>
-        </div>
+        </div> */}
 
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="flex flex-col md:flex-row items-center justify-start gap-8" >
           <div className="text-center md:text-left">
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-              Next Prayer: <span className="text-primary">{nextPrayer}</span>
+            <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
+              Next Prayer: <span className="text-white">{nextPrayer}</span>
             </h1>
-            <p className="text-xl text-muted-foreground mb-4">
-              in <span className="font-semibold text-accent">{timeRemaining}</span>
+            <p className="text-xl text-white mb-4">
+              at <span className="font-semibold text-white">{nextPrayerTime}</span>
             </p>
-            <div className="flex items-center justify-center md:justify-start gap-2 text-muted-foreground">
+            <div className="flex items-center justify-center md:justify-start gap-2 text-white">
               <Clock className="h-4 w-4" />
-              <span>{nextPrayerTime}</span>
+              <span>{timeRemaining}</span>
             </div>
           </div>
-          
-          <div className="circular-progress relative">
+
+          {/* <div className="circular-progress relative">
             <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 120 120">
-              {/* Background circle */}
+              
               <circle
                 cx="60"
                 cy="60"
@@ -85,7 +107,7 @@ export function HeroCard({ nextPrayer, nextPrayerTime }: HeroCardProps) {
                 stroke="hsl(var(--muted))"
                 strokeWidth="8"
               />
-              {/* Progress circle */}
+              
               <circle
                 cx="60"
                 cy="60"
@@ -105,7 +127,7 @@ export function HeroCard({ nextPrayer, nextPrayerTime }: HeroCardProps) {
                 <div className="text-xs text-muted-foreground">of day</div>
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>
