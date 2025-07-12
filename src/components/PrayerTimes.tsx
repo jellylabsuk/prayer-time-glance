@@ -5,21 +5,6 @@ import bgAsr from "@/assets/asar.jpeg";
 import bgMaghrib from "@/assets/maghrid.jpeg";
 import bgIsha from "@/assets/isha.jpeg";
 
-interface PrayerTime {
-  name: string;
-  arabicName: string;
-  adhan: string;
-  iqamah?: string;
-  isNext?: boolean;
-}
-
-// const prayerTimes: PrayerTime[] = [
-//   { name: "Fajr", arabicName: "الفجر", adhan: "5:30", iqamah: "5:45", isNext: true },
-//   { name: "Dhuhr", arabicName: "الظهر", adhan: "12:45", iqamah: "1:00" },
-//   { name: "Asr", arabicName: "العصر", adhan: "3:20", iqamah: "3:30" },
-//   { name: "Maghrib", arabicName: "المغرب", adhan: "6:15", iqamah: "6:20" },
-//   { name: "Isha", arabicName: "العشاء", adhan: "7:45", iqamah: "8:00" },
-// ];
 
 const prayerBg: { [key: string]: string } = {
   Fajr: bgFajr,
@@ -32,11 +17,11 @@ const prayerBg: { [key: string]: string } = {
 
 export function PrayerTimes({data}: {data: any}) {
   return (
-    <div className="bg-white shadow-lg rounded-2xl p-6 mb-8 animate-slide-up relative" >
+    <div className="bg-white w-full rounded-2xl  animate-slide-up relative" >
       {/* header */}
-      <div className="flex items-center justify-center gap-3 mb-6 z-10 relative">
+      {/* <div className="flex items-center justify-center gap-3 mb-6 z-10 relative">
         <h2 className="text-2xl font-bold text-gray-800">Today's Prayers Times</h2>
-      </div>
+      </div> */}
 
       {/* list */}
       <div className="space-y-5">

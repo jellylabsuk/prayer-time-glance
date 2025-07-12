@@ -6,9 +6,13 @@ import { DonateBanner } from "@/components/DonateBanner";
 import { ServicesSection } from "@/components/ServicesSection";
 import { WelcomeSection } from "@/components/WelcomeSection";
 import { EventsSection } from "@/components/EventsSection";
+import { ContactSection } from "@/components/contact";
 import img from "@/assets/hero-bg.png";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import HeroSection from "@/components/herosection";
+import PrayerTimesSection from "@/components/prayertime-page";
+import logo from "@/assets/jellylabs.png";
 
 function useIsLgScreen() {
   const [isLg, setIsLg] = useState(false);
@@ -33,7 +37,7 @@ const Index = () => {
   const now = new Date();
   let nextPrayer = "";
   let nextPrayerTime = "";
-  
+
   if (data && data.length > 0) {
     const upcoming = data.find(p => getTodayTime(p.adhan) > now);
     if (upcoming) {
@@ -62,13 +66,13 @@ const Index = () => {
     return `${hh} : ${mm}`;
   }
 
-    const [prayerTimes, setPrayerTimes] = useState<any>([])
+  const [prayerTimes, setPrayerTimes] = useState<any>([])
 
   const isLg = useIsLgScreen();
   useEffect(() => {
     axios
       .get<any>("https://prayer-time-backend.onrender.com/data")
-      .then(({ data: raw }) => { 
+      .then(({ data: raw }) => {
         const base: any[] = [
           { name: "Fajr", adhan: formatAdhan(raw.fajr), iqamah: formatAdhan(raw.fajr_Iqamah) },
           { name: "Dhuhr", adhan: formatAdhan(raw.dhuhr), iqamah: formatAdhan(raw.dhuhr_Iqamah) },
@@ -82,7 +86,7 @@ const Index = () => {
         ];
 
         // Insert Jumma after Dhuhr if present
-        const isFriday = new Date(raw.date).getDay() === 5;
+        const isFriday = new Date().getDay() === 5;
         if (isFriday && raw.jumma) {
           base.splice(2, 0, {
             name: "Jumma",
@@ -121,40 +125,38 @@ const Index = () => {
   }, []);
 
   return (
-    <div
-      className={`
-      min-h-screen
-      bg-[#3a3434d7]
-      lg:bg-[#ffffffd7]
-    `}
-      style={
-        isLg
-          ? {} // no background image on lg and up
-          : {
-            backgroundImage: `url(${img})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }
-      }
-    >
+    <div className={` min-h-screen `}>
       <Navigation />
-
-      <main className="container mx-auto px-4 py-8 max-w-[600px]">
-        <HeroCard nextPrayer={nextPrayer} nextPrayerTime={nextPrayerTime} />
-        <PrayerTimes data={data} />
-        {/* <ServicesSection />
-        <WelcomeSection />
+      <main className="">
+        <HeroSection />
+        {/* <HeroCard nextPrayer={nextPrayer} nextPrayerTime={nextPrayerTime} /> */}
+        {/* <PrayerTimes data={data} /> */}
+        <PrayerTimesSection data={data} />
+        <ServicesSection />
+        <ContactSection />
+        {/* <WelcomeSection />
         <MonthlyCalendar />
         <EventsSection />
         <DonateBanner /> */}
       </main>
-      {/* <footer className="mt-16 py-8 border-t border-border/30">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-xs text-muted-foreground mt-2">
-            Prayer times may vary. Please verify with your local mosque.
-          </p>
+      <footer className=" py-8 border-t border-border/30">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col items-center gap-1 sm:flex-row sm:justify-center sm:gap-2">
+            <p className="text-xs text-muted-foreground">
+              Developed by{" "}
+              <a
+                href="https://jellylabs.co.uk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-blue-600 transition"
+              >
+                jellylabs
+              </a>
+            </p>
+          </div>
         </div>
-      </footer> */}
+      </footer>
+
     </div>
   );
 };

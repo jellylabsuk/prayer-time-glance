@@ -263,3 +263,9 @@
     opacity: 1;
   }
 }
+
+:focus-visible {
+  --tw-ring-offset-width: 0px !important;
+  --tw-ring-color: transparent !important;
+  box-shadow: none !important;
+}
