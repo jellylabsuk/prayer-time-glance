@@ -7,19 +7,7 @@ import PrayerTimesSection from "@/components/prayertime-page";
 import { ServicesSection } from "@/components/ServicesSection";
 import { ContactSection } from "@/components/contact";
 import logo from "@/assets/jellylabs.png";
-
-// Helper for responsive check
-function useIsLgScreen() {
-  const [isLg, setIsLg] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    setIsLg(mq.matches);
-    const handler = (e) => setIsLg(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-  return isLg;
-}
+import Prayer from "@/components/prayer";
 
 const arabicMap: Record<string, string> = {
   Fajr: "الفجر",
@@ -49,13 +37,19 @@ const Index = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const cached = localStorage.getItem('prayer_times');
+  if (cached) {
+    setData(JSON.parse(cached));
+    setLoading(false);
+  }
+  
   // Fetch and process prayer times
   useEffect(() => {
     setLoading(true);
     setError(null);
 
     axios
-      .get<any>("https://prayer-time-backend.onrender.com/data")
+      .get<any>("https://prayer-time-backend.onrender.com/data",{timeout:6000})
       .then(({ data: raw }) => {
         const base: any[] = [
           { name: "Fajr", adhan: formatAdhan(raw.fajr), iqamah: formatAdhan(raw.fajr_Iqamah) },
@@ -125,10 +119,20 @@ const Index = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center">
-        <Navigation />
-        <div className="text-lg font-medium">Loading prayer times…</div>
+      <div className="py-12 flex flex-col items-center justify-center">
+    <svg className="animate-spin h-10 w-10 text-blue-600 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+    </svg>
+    {/* <div className="flex flex-col items-center gap-4">
+      <div className="w-80 h-16 bg-gray-200 rounded-xl animate-pulse" />
+      <div className="w-80 h-16 bg-gray-200 rounded-xl animate-pulse" />
+      <div className="w-80 h-16 bg-gray-200 rounded-xl animate-pulse" />
+    </div> */}
+    <div className="mt-4 text-lg text-gray-500">Loading</div>
+  </div>
       </div>
-    );
+    );  
   }
 
   // Error state
@@ -149,7 +153,8 @@ const Index = () => {
         <HeroSection />
         {/* Example: Show next prayer card if you want */}
         {/* <HeroCard nextPrayer={nextPrayer} nextPrayerTime={nextPrayerTime} /> */}
-        <PrayerTimesSection data={data} />
+        {/* <PrayerTimesSection data={data} /> */}
+        <Prayer data={data} nextPrayer={nextPrayer} />
         <ServicesSection />
         <ContactSection />
         {/* Uncomment if you want more sections */}
@@ -158,18 +163,17 @@ const Index = () => {
         {/* <EventsSection /> */}
         {/* <DonateBanner /> */}
       </main>
-      <footer className="py-8 border-t border-border/30 mt-auto">
+      <footer className="py-4  border-border/30 mt-6  bg-black">
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center gap-1 sm:flex-row sm:justify-center sm:gap-2">
-            <p className="text-xs text-muted-foreground flex items-center gap-2">
+            <p className="text-xs text-white flex items-center gap-2">
               Developed by{" "}
               <a
                 href="https://jellylabs.co.uk"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline hover:text-blue-600 transition"
-              >
-                jellylabs
+              >jellylabs
               </a>
               <img
                 src={logo}

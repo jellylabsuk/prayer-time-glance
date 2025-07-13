@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "baitulmukarram",
+    "public": "host",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

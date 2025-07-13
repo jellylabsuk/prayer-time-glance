@@ -269,3 +269,6 @@
   --tw-ring-color: transparent !important;
   box-shadow: none !important;
 }
+body {
+  font-family: 'Inter', sans-serif;
+}

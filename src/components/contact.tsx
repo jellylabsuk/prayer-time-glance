@@ -20,7 +20,7 @@ export function ContactSection() {
     }
 
     return (
-        <section className="bg-white py-16 px-4">
+        <section className="bg-white" id="contact">
             <div className="container mx-auto max-w-6xl">
                 {/* Header */}
                 <div className="text-center mb-12">

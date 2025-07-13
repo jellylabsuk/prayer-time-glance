@@ -20,22 +20,22 @@ export function Navigation() {
         <NavigationMenu>
           <NavigationMenuList className="hidden md:flex">
             <NavigationMenuItem>
-              <NavigationMenuLink href="/" className="px-4 py-2 font-medium hover:underline">
+              <NavigationMenuLink href="#" className="px-4 py-2 font-medium hover:underline">
                 Home
               </NavigationMenuLink>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuLink href="/about" className="px-4 py-2 font-medium hover:underline">
+              <NavigationMenuLink href="#about" className="px-4 py-2 font-medium hover:underline">
                 About
               </NavigationMenuLink>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuLink href="/prayer-times" className="px-4 py-2 font-medium hover:underline">
+              <NavigationMenuLink href="#prayer-times" className="px-4 py-2 font-medium hover:underline">
                 Prayer Times
               </NavigationMenuLink>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuLink href="/contact" className="px-4 py-2 font-medium hover:underline">
+              <NavigationMenuLink href="#contact" className="px-4 py-2 font-medium hover:underline">
                 Contact
               </NavigationMenuLink>
             </NavigationMenuItem>

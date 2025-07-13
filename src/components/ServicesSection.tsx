@@ -27,7 +27,7 @@ const services = [
 
 export const ServicesSection = () => {
   return (
-    <section className="py-16  rounded-2xl mb-8 bg-blue-50">
+    <section className="py-16  rounded-2xl mb-8 bg-blue-50" id="about">
       <div className="container mx-auto">
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">

@@ -3,7 +3,7 @@ import { PrayerTimes } from "./PrayerTimes";
 export default function HeroWithPrayerTimes({ data }) {
     return (
         <section className="w-full py-12 bg-white  ">
-            <div className="container mx-auto grid grid-cols-1 md:grid-cols-2  items-center px-4">
+            <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center px-4">
                 {/* Left: Content aligned to end */}
                 <div className="flex flex-col justify-center items-end h-full mx-auto md:mx-0">
                     <div className="max-w-[400px]">
